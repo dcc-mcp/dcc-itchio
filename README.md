@@ -37,10 +37,14 @@ the local Butler process only; it is not a remote build rollback.
 
 ## Runtime requirements
 
-- DCC-MCP Core 0.19.91 or newer
+- DCC-MCP Core 0.19 or newer, as declared by both Skills; development CI
+  installs Core 0.19.91 or newer
 - Python 3.7 or newer for production scripts
-- itch.io Butler 15.30.0 or newer
-- `BUTLER_API_KEY` in the local environment for authenticated operations
+- itch.io Butler 15.29.0 or newer for asset operations, or 15.30.0 or newer
+  for publishing
+- `ITCHIO_API_KEY` or `BUTLER_API_KEY` in the local environment for
+  authenticated API operations; publishing can also use credentials created by
+  `butler login` for Butler commands
 
 The API key is never accepted as a tool argument, written to a receipt, placed
 on a command line, or returned in tool output. The asset Skill passes it to an

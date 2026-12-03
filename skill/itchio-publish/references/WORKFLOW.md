@@ -9,8 +9,9 @@ request.
 ## Prerequisites
 
 - Install official butler 15.30 or newer.
-- Set `ITCHIO_API_KEY` for the profile API and either `BUTLER_API_KEY` or a
-  credential created by `butler login` outside this skill.
+- Set `ITCHIO_API_KEY` or `BUTLER_API_KEY` for the profile API. Butler commands
+  can use either environment key or a credential created by `butler login`
+  outside this skill.
 - Run `game-release-package` and retain its `license_provenance_path`.
 - Keep the exported source directory unchanged between preview and push.
 
