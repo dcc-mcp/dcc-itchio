@@ -34,6 +34,9 @@ Downloads are fail-closed: ownership is rechecked using the exact download-key,
 game, and upload IDs; explicit license text and an HTTPS provenance URL are required;
 installers, scripts, executables, links, reparse points, case collisions, and
 oversized trees are rejected. Unsafe results stay in a reported quarantine path.
+The caller supplies the license text and HTTPS source URL. The skill checks
+their presence and format but does not fetch the URL or verify that the terms
+apply to the selected upload; review the source and terms independently.
 A successful download returns a validated `AssetDescriptor`; importing it belongs
 to the destination DCC skill.
 

@@ -19,6 +19,10 @@ copied marketplace thumbnails, or product UI.
 - Require explicit license evidence before any download, then return a validated
   DCC-MCP `AssetDescriptor` with hashes and attribution.
 
+License text and the HTTPS source URL are supplied by the caller. The Skill
+checks their presence and format but does not fetch the URL or verify that the
+terms apply to the selected upload; review the source and terms independently.
+
 This Skill does not buy assets, scrape project pages, infer a license from price
 or ownership, or import downloaded content into a DCC application.
 Version 0.1 fails closed for bundle-only ownership.
