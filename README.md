@@ -3,6 +3,41 @@
 Two independently installable DCC-MCP Skills for safe itch.io asset acquisition
 and preview-gated game publishing.
 
+## Installation
+
+Install the official `dccmcp` CLI, then add this repository as a pinned
+marketplace source. The CLI places `dccmcp` on `PATH` and creates the
+`dcc-mcp-cli` compatibility alias for existing automation.
+
+Linux and macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Open a new terminal after installation, then install both Skills:
+
+```bash
+dccmcp marketplace add-repo dcc-mcp/dcc-itchio --commit <full-40-character-commit>
+dccmcp marketplace install dcc-itchio --reload
+dccmcp marketplace list-installed
+```
+
+Use a full commit object ID from this repository's release history; the CLI
+requires a pinned source for direct repository installs. The compatibility
+alias `dcc-mcp-cli` accepts the same commands. No manual interpreter setup or
+manual skill copy is needed for normal use.
+
 ![Asset discovery, verification, and delivery workflow](docs/images/dcc-itchio-showcase.webp)
 
 Illustration generated for this repository; it contains no third-party logos,
@@ -41,8 +76,7 @@ the local Butler process only; it is not a remote build rollback.
 
 ## Runtime requirements
 
-- DCC-MCP Core 0.19 or newer, as declared by both Skills; development CI
-  installs Core 0.19.91 or newer
+- DCC-MCP Core 0.22.2 or newer, as declared by both Skills
 - Python 3.7 or newer for production scripts
 - itch.io Butler 15.29.0 or newer for asset operations, or 15.30.0 or newer
   for publishing
@@ -55,10 +89,14 @@ on a command line, or returned in tool output. The asset Skill passes it to an
 ephemeral, isolated Butler daemon over JSON-RPC and removes that daemon's local
 state after the request.
 
+Python 3.7 compatibility is an explicit production contract. The CLI is the
+standard installation path; this repository's Python 3.7 syntax check remains
+in CI and must not be removed.
+
 ## Development
 
 ```powershell
-python -m pip install "dcc-mcp-core>=0.19.91" "pytest>=7.4,<9" "PyYAML>=6" "ruff>=0.9" Pillow
+python -m pip install "dcc-mcp-core>=0.22.2" "pytest>=7.4,<9" "PyYAML>=6" "ruff>=0.9" Pillow
 python scripts/validate_skills.py
 python -m pytest -q
 ruff check .
