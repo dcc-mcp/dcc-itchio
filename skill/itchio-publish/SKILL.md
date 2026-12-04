@@ -2,7 +2,7 @@
 name: itchio-publish
 description: Safely preview and publish prebuilt game releases to exact itch.io channels with butler, license provenance, immutable receipts, and parent-build drift gates.
 license: MIT
-compatibility: "dcc-mcp-core 0.19+, Python 3.7+, butler 15.30+"
+compatibility: "dcc-mcp-core 0.22.2+, Python 3.7+, butler 15.30+"
 metadata:
   dcc-mcp:
     dcc: python
