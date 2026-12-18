@@ -2,7 +2,7 @@
 name: itchio-assets
 description: Browse official itch.io game-asset RSS feeds and acquire explicitly licensed assets already owned by the authenticated profile.
 license: MIT
-compatibility: "dcc-mcp-core 0.19+, Python 3.7+, butler 15.29+"
+compatibility: "dcc-mcp-core 0.22.2+, Python 3.7+, butler 15.29+"
 metadata:
   dcc-mcp:
     version: 0.1.0
