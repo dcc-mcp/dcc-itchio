@@ -5,9 +5,13 @@ and preview-gated game publishing.
 
 ## Installation
 
-Install the official `dccmcp` CLI, then add this repository as a pinned
-marketplace source. The CLI places `dccmcp` on `PATH` and creates the
+Install the official `dccmcp` CLI, then install the two Skills from their
+pinned marketplace catalog entries. The installer also creates a
 `dcc-mcp-cli` compatibility alias for existing automation.
+
+The CLI does not require a Python or DCC-MCP Core installation for everyday
+use; see [Runtime requirements](#runtime-requirements) for the versions the
+Skills target.
 
 Linux and macOS:
 
@@ -15,6 +19,14 @@ Linux and macOS:
 curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
 cat install-cli.sh
 sh ./install-cli.sh
+```
+
+The Unix installer places `dccmcp` in `~/.local/bin` and does not change
+`PATH`. Add that directory to your shell profile so `dccmcp` is available in
+future sessions, then open a new terminal:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
 Windows PowerShell:
@@ -25,18 +37,39 @@ Get-Content -Raw .\install-cli.ps1
 & .\install-cli.ps1
 ```
 
-Open a new terminal after installation, then install both Skills:
+Installing from the catalog needs `git` on `PATH`. Confirm it is available
+before continuing:
 
 ```bash
-dccmcp marketplace add-repo dcc-mcp/dcc-itchio --commit <full-40-character-commit>
-dccmcp marketplace install dcc-itchio --reload
-dccmcp marketplace list-installed
+git --version
 ```
 
-Use a full commit object ID from this repository's release history; the CLI
-requires a pinned source for direct repository installs. The compatibility
-alias `dcc-mcp-cli` accepts the same commands. No manual interpreter setup or
-manual skill copy is needed for normal use.
+Open a new terminal after installation. The two Skills are separate catalog
+entries — `dcc-asset-itchio` and `dcc-game-itchio-publish` — so install each
+one explicitly with `--reload`, which asks running adapters to re-scan their
+skill paths:
+
+```bash
+dccmcp marketplace install dcc-asset-itchio --reload
+dccmcp marketplace install dcc-game-itchio-publish --reload
+```
+
+These commands resolve the pinned commit recorded in the official
+marketplace catalog, so no manual interpreter setup or manual skill copy is
+needed for normal use. The compatibility alias `dcc-mcp-cli` accepts the same
+commands.
+
+To confirm an adapter has actually loaded a Skill, use `load-skill` for each
+Skill the adapter did not auto-load; it prints the Skill's registered tools:
+
+```bash
+dccmcp load-skill itchio-assets --dcc-type <dcc> --instance-id <id>
+dccmcp load-skill itchio-publish --dcc-type <dcc> --instance-id <id>
+```
+
+`dccmcp marketplace list-installed` lists locally installed packages, but it
+does not show whether an adapter has loaded a Skill, so it is not an
+activation check.
 
 ![Asset discovery, verification, and delivery workflow](docs/images/dcc-itchio-showcase.webp)
 
